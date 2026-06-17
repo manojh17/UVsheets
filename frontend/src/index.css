@@ -1,0 +1,626 @@
+@import url('https://fonts.googleapis.com/css2?family=Calibri:wght@400;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ========================================
+   DataSheet — Excel-like White Theme Tokens
+   ======================================== */
+:root {
+  /* ── Background layers (clean white/pearl) */
+  --ds-bg:        #f3f2f1;   /* Office grey canvas */
+  --ds-surface:   #ffffff;   /* Pure white panels */
+  --ds-surface-2: #faf9f8;   /* Ribbon / panel bg */
+  --ds-surface-3: #f3f2f1;   /* Alternating rows / track */
+  --ds-surface-4: #edebe9;   /* Hover / pressed states */
+
+  /* ── Borders */
+  --ds-border:       #d2d2d2;
+  --ds-border-light: #e0e0e0;
+  --ds-border-focus: #107c41;   /* Excel green focus ring */
+
+  /* ── Accent — Excel Green */
+  --ds-accent:        #107c41;
+  --ds-accent-hover:  #0b6335;
+  --ds-accent-active: #094e29;
+  --ds-accent-dim:    rgba(16, 124, 65, 0.10);
+  --ds-accent-glow:   rgba(16, 124, 65, 0.22);
+
+  /* ── Header bar — deep Excel green */
+  --ds-header-bg:    #107c41;
+  --ds-header-text:  #ffffff;
+  --ds-header-muted: rgba(255,255,255,0.70);
+
+  /* ── Semantic colors */
+  --ds-green:     #107c41;
+  --ds-green-dim: rgba(16, 124, 65, 0.10);
+  --ds-red:       #c00000;
+  --ds-red-dim:   rgba(192, 0, 0, 0.08);
+  --ds-yellow:    #f7c948;
+  --ds-blue:      #2b579a;   /* Excel blue */
+
+  /* ── Text */
+  --ds-text:         #242424;
+  --ds-text-muted:   #605e5c;
+  --ds-text-subtle:  #3b3a39;
+  --ds-text-heading: #201f1e;
+
+  /* ── Shadows */
+  --ds-shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --ds-shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+  --ds-shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+
+  /* ── Radius */
+  --ds-r-xs: 2px;
+  --ds-r-sm: 3px;
+  --ds-r:    4px;
+  --ds-r-lg: 6px;
+  --ds-r-xl: 8px;
+
+  /* ── Fonts */
+  --ds-font: 'Calibri', 'Inter', system-ui, -apple-system, sans-serif;
+  --ds-mono: 'Consolas', ui-monospace, 'Courier New', monospace;
+}
+
+/* ========================================
+   Reset & Base
+   ======================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--ds-font);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ds-text);
+  background: var(--ds-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   Scrollbars
+   ======================================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--ds-surface-3); }
+::-webkit-scrollbar-thumb {
+  background: #c8c6c4;
+  border-radius: 4px;
+  border: 2px solid var(--ds-surface-3);
+}
+::-webkit-scrollbar-thumb:hover { background: #a19f9d; }
+
+/* ========================================
+   AG Grid — Excel Light Theme Overrides
+   ======================================== */
+.ag-theme-quartz {
+  --ag-background-color:              #ffffff;
+  --ag-foreground-color:              #242424;
+  --ag-border-color:                  #d2d2d2;
+  --ag-secondary-border-color:        #e8e8e8;
+  --ag-header-background-color:       #f3f2f1;
+  --ag-header-foreground-color:       #201f1e;
+  --ag-odd-row-background-color:      #ffffff;
+  --ag-even-row-background-color:     #fafafa;
+  --ag-row-hover-color:               rgba(16, 124, 65, 0.05);
+  --ag-selected-row-background-color: rgba(16, 124, 65, 0.10);
+  --ag-range-selection-border-color:  #107c41;
+  --ag-range-selection-background-color: rgba(16, 124, 65, 0.07);
+  --ag-cell-horizontal-border:        solid #e8e8e8;
+  --ag-font-family:                   'Calibri', 'Inter', system-ui, sans-serif;
+  --ag-font-size:                     13px;
+  --ag-row-height:                    22px;
+  --ag-header-height:                 25px;
+  --ag-grid-size:                     2px;
+  --ag-input-border-color:            #107c41;
+  --ag-input-background-color:        #ffffff;
+  --ag-checkbox-checked-color:        #107c41;
+  --ag-filter-tool-panel-header-height: 25px;
+  --ag-panel-background-color:        #faf9f8;
+  --ag-column-select-indent-size:     18px;
+}
+
+/* Header styling */
+.ag-theme-quartz .ag-header {
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.2px;
+  border-bottom: 2px solid #d2d2d2 !important;
+}
+
+.ag-theme-quartz .ag-header-cell-label {
+  color: #201f1e;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.ag-theme-quartz .ag-header-cell {
+  background: #f3f2f1;
+  border-right: 1px solid #d2d2d2 !important;
+}
+
+/* Cell styling */
+.ag-theme-quartz .ag-cell {
+  font-size: 13px;
+  color: #242424;
+  border-right: 1px solid #e8e8e8 !important;
+  padding: 0 6px;
+  line-height: 22px;
+}
+
+.ag-theme-quartz .ag-cell-focus {
+  border: 2px solid #107c41 !important;
+  outline: none !important;
+}
+
+.ag-theme-quartz .ag-row {
+  border-bottom: 1px solid #e8e8e8 !important;
+}
+
+.ag-theme-quartz .ag-row-selected .ag-cell {
+  background-color: rgba(16, 124, 65, 0.08) !important;
+}
+
+.ag-theme-quartz .ag-root-wrapper {
+  border: 1px solid #d2d2d2 !important;
+  border-radius: 0 !important;
+}
+
+.ag-theme-quartz .ag-floating-filter-input {
+  background: #ffffff;
+  border-color: #d2d2d2;
+  color: #242424;
+  font-size: 12px;
+}
+
+/* Row number column cells */
+.ag-theme-quartz .ag-cell[col-id="ag-Grid-AutoColumn"],
+.ag-theme-quartz .ag-pinned-left-cols-container .ag-cell {
+  background: #f3f2f1 !important;
+  color: #605e5c;
+  font-size: 11px;
+  font-weight: 600;
+  border-right: 2px solid #d2d2d2 !important;
+}
+
+/* Edit cell */
+.ag-theme-quartz .ag-cell-inline-editing {
+  background: #ffffff !important;
+  border: 2px solid #107c41 !important;
+  box-shadow: 0 2px 6px rgba(16,124,65,0.15) !important;
+}
+
+.ag-theme-quartz .ag-cell-editor input {
+  font-family: var(--ds-font);
+  font-size: 13px;
+  color: #242424;
+}
+
+/* ========================================
+   Custom Excel-like Range Selection Styles
+   ======================================== */
+.ds-range-selected {
+  background-color: rgba(16, 124, 65, 0.08) !important;
+}
+
+.ds-range-selected-top {
+  border-top: 2px solid #107c41 !important;
+}
+
+.ds-range-selected-bottom {
+  border-bottom: 2px solid #107c41 !important;
+}
+
+.ds-range-selected-left {
+  border-left: 2px solid #107c41 !important;
+}
+
+.ds-range-selected-right {
+  border-right: 2px solid #107c41 !important;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ds-r);
+  font-family: var(--ds-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s, box-shadow 0.1s;
+  border: none;
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Ghost buttons — for ribbon actions */
+.ds-btn-ghost {
+  background: transparent;
+  color: var(--ds-text-subtle);
+}
+.ds-btn-ghost:hover {
+  background: var(--ds-surface-4);
+  color: var(--ds-text);
+}
+.ds-btn-ghost:active {
+  background: var(--ds-surface-3);
+}
+.ds-btn-ghost.active {
+  background: var(--ds-accent-dim);
+  color: var(--ds-accent);
+  border: 1px solid var(--ds-accent-glow);
+}
+
+/* Primary (Excel green) button */
+.ds-btn-primary {
+  background: var(--ds-accent);
+  color: #fff;
+}
+.ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  box-shadow: 0 2px 8px var(--ds-accent-glow);
+}
+.ds-btn-primary:active {
+  background: var(--ds-accent-active);
+}
+.ds-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Header ghost — white ghost buttons in green header */
+.ds-btn-header-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ds-r);
+  font-family: var(--ds-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
+  background: transparent;
+  color: rgba(255,255,255,0.90);
+  transition: background 0.1s, color 0.1s;
+}
+.ds-btn-header-ghost:hover {
+  background: rgba(255,255,255,0.14);
+  color: #ffffff;
+}
+.ds-btn-header-ghost:active {
+  background: rgba(255,255,255,0.22);
+}
+
+/* Icon buttons */
+.ds-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--ds-r);
+  font-size: 14px;
+  background: transparent;
+  color: var(--ds-text-subtle);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background 0.1s, color 0.1s;
+  flex-shrink: 0;
+}
+.ds-btn-icon:hover {
+  background: var(--ds-surface-4);
+  color: var(--ds-text);
+}
+.ds-btn-icon:active {
+  background: var(--ds-surface-3);
+}
+.ds-btn-icon:disabled {
+  opacity: 0.30;
+  cursor: not-allowed;
+}
+.ds-btn-icon.active {
+  background: var(--ds-accent-dim);
+  color: var(--ds-accent);
+  border: 1px solid var(--ds-accent-glow);
+}
+
+/* Format button — slightly wider for Bold/Italic text labels */
+.ds-btn-fmt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 5px;
+  border-radius: var(--ds-r);
+  font-family: var(--ds-font);
+  font-size: 13px;
+  font-weight: 700;
+  background: transparent;
+  color: var(--ds-text-subtle);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background 0.1s, color 0.1s;
+  flex-shrink: 0;
+  user-select: none;
+}
+.ds-btn-fmt:hover {
+  background: var(--ds-surface-4);
+  color: var(--ds-text);
+}
+.ds-btn-fmt:active {
+  background: var(--ds-surface-3);
+}
+.ds-btn-fmt.active {
+  background: var(--ds-accent-dim);
+  color: var(--ds-accent);
+  border: 1px solid var(--ds-accent-glow);
+}
+.ds-btn-fmt:disabled {
+  opacity: 0.30;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.ds-divider {
+  width: 1px;
+  height: 26px;
+  background: var(--ds-border);
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
+/* ========================================
+   Tooltip
+   ======================================== */
+[data-tip] {
+  position: relative;
+}
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #323130;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: var(--ds-r);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 9999;
+}
+[data-tip]:hover::after { opacity: 1; }
+
+/* ========================================
+   Color Swatch Picker (inline toolbar)
+   ======================================== */
+.ds-color-picker-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ds-color-swatch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ds-r);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: transparent;
+  padding: 2px;
+  transition: background 0.1s;
+}
+.ds-color-swatch-btn:hover { background: var(--ds-surface-4); }
+
+.ds-color-swatch-indicator {
+  width: 18px;
+  height: 4px;
+  border-radius: 1px;
+  border: 1px solid rgba(0,0,0,0.12);
+  margin-top: 1px;
+}
+
+.ds-color-palette {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 8000;
+  background: #ffffff;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-r-lg);
+  box-shadow: var(--ds-shadow-lg);
+  padding: 10px;
+  min-width: 168px;
+}
+
+.ds-color-palette-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ds-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.ds-color-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+
+.ds-color-palette-cell {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  border: 1px solid rgba(0,0,0,0.14);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.ds-color-palette-cell:hover {
+  transform: scale(1.2);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 1;
+  position: relative;
+}
+
+/* ========================================
+   Excel-like Ribbon Group Labels
+   ======================================== */
+.ds-ribbon-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.ds-ribbon-group-content {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.ds-ribbon-group-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ds-text-muted);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1;
+  text-align: center;
+}
+
+.ds-ribbon-sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--ds-border);
+  margin: 4px 5px;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Formula Bar
+   ======================================== */
+.ds-formulabar-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ds-r);
+  border: none;
+  background: transparent;
+  color: var(--ds-red);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.1s;
+  flex-shrink: 0;
+}
+.ds-formulabar-cancel:hover { background: var(--ds-red-dim); }
+
+.ds-formulabar-accept {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ds-r);
+  border: none;
+  background: transparent;
+  color: var(--ds-accent);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.1s;
+  flex-shrink: 0;
+}
+.ds-formulabar-accept:hover { background: var(--ds-accent-dim); }
+
+/* ========================================
+   Sheet Tabs — Excel style
+   ======================================== */
+.ds-sheet-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 12px;
+  height: 100%;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  border-right: 1px solid var(--ds-border);
+  border-left: 1px solid var(--ds-border);
+  border-top: 1px solid var(--ds-border);
+  margin-right: 2px;
+  border-radius: var(--ds-r) var(--ds-r) 0 0;
+  transition: background 0.13s;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ds-sheet-tab.active {
+  background: #ffffff;
+  color: var(--ds-accent);
+  font-weight: 700;
+  border-top: 2px solid var(--ds-accent);
+  border-bottom: 1px solid #ffffff; /* hide bottom border */
+  z-index: 1;
+}
+
+.ds-sheet-tab:not(.active) {
+  background: #f3f2f1;
+  color: var(--ds-text-muted);
+  border-top: 1px solid var(--ds-border);
+  bottom: -1px;
+}
+
+.ds-sheet-tab:not(.active):hover {
+  background: var(--ds-surface-4);
+  color: var(--ds-text);
+}
+
+/* ========================================
+   Status Bar — Excel green
+   ======================================== */
+.ds-statusbar {
+  background: #217346;
+  color: rgba(255,255,255,0.90);
+}
